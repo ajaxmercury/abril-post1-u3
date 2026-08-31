@@ -144,3 +144,212 @@ body {
   font-size       : 0.8rem;
   font-weight     : 700;
 }
+
+/* ── Main content y Stats Row con Grid responsivo ── */
+.dashboard-main {
+  padding    : 1.5rem;
+  overflow-y : auto;
+}
+
+/* Grid responsivo: 4 cols en escritorio, menos en pantallas más pequeñas */
+.stats-row {
+  display               : grid;
+  grid-template-columns : repeat(auto-fill, minmax(200px, 1fr));
+  gap                   : 1rem;
+  margin-bottom         : 1.5rem;
+}
+
+.stat-card {
+  background     : var(--white);
+  border-radius  : var(--radius);
+  padding        : 1.25rem 1.5rem;
+  box-shadow     : var(--shadow);
+  display        : flex;
+  flex-direction : column;
+  gap            : 0.5rem;
+  border-top     : 3px solid var(--primary);
+}
+
+.stat-card__label {
+  font-size      : 0.8rem;
+  color          : var(--grey);
+  text-transform : uppercase;
+  letter-spacing : 0.05em;
+}
+
+.stat-card__value {
+  font-size   : 2rem;
+  font-weight : 700;
+  color       : var(--primary);
+  line-height : 1;
+}
+
+.stat-card__trend {
+  font-size   : 0.8rem;
+  font-weight : 700;
+}
+
+.trend--up      { color: #2E7D32; }
+.trend--down    { color: #C62828; }
+.trend--neutral { color: var(--grey); }
+
+/* ── Content Row y tarjetas ── */
+.content-row {
+  display               : grid;
+  grid-template-columns : 2fr 1fr;
+  gap                   : 1rem;
+}
+
+.card {
+  background    : var(--white);
+  border-radius : var(--radius);
+  padding       : 1.5rem;
+  box-shadow    : var(--shadow);
+}
+
+.card__title {
+  font-size     : 1rem;
+  font-weight   : 700;
+  color         : var(--primary);
+  margin-bottom : 1rem;
+}
+
+/* Colocación explícita: de la línea 1 a la línea -1 (la última línea del
+   grid, sea cual sea el número de columnas) → ocupa TODAS las columnas de
+   .content-row en lugar de caer en una sola celda por auto-placement. Al
+   ocupar todas las columnas, el navegador coloca la tarjeta automáticamente
+   en la fila siguiente, debajo de .card--main y .card--side, sin necesidad
+   de declarar grid-row. Se usa -1 en vez de un número fijo (por ejemplo,
+   1 / 3) a propósito: en el Paso 7, .content-row pasa a una sola columna en
+   el breakpoint elegido, y 1 / -1 sigue ocupando el ancho completo sin
+   crear una columna implícita adicional que provocaría scroll horizontal. */
+.card--notes {
+  grid-column : 1 / -1;
+}
+
+.notes-text {
+  font-size   : 0.9rem;
+  color       : var(--text);
+  line-height : 1.6;
+}
+
+/* ── Tabla de proyectos ── */
+.project-table {
+  width           : 100%;
+  border-collapse : collapse;
+  font-size       : 0.9rem;
+}
+
+.project-table th,
+.project-table td {
+  padding       : 0.6rem 0.75rem;
+  text-align    : left;
+  border-bottom : 1px solid var(--border);
+}
+
+.project-table thead th {
+  font-weight : 700;
+  color       : var(--primary);
+  background  : var(--bg);
+}
+
+/* Franjas zebra con :nth-child — declarada antes de :hover para que el
+   hover, con la misma especificidad pero declarado después, siga ganando
+   sobre cualquier fila, sea par o impar */
+.project-table tbody tr:nth-child(even) {
+  background : var(--bg);
+}
+
+.project-table tbody tr:hover {
+  background : #F0F7FA;
+}
+
+/* Badges de estado */
+.badge {
+  padding       : 2px 8px;
+  border-radius : 2rem;
+  font-size     : 0.75rem;
+  font-weight   : 700;
+}
+
+.badge--active {
+  background : #E8F5E9;
+  color      : #2E7D32;
+}
+
+.badge--review {
+  background : #FFF8E1;
+  color      : #F57F17;
+}
+
+.badge--done {
+  background : #E8F4F8;
+  color      : #065A82;
+}
+
+/* ── Lista de actividad ── */
+.activity-list {
+  list-style     : none;
+  display        : flex;
+  flex-direction : column;
+  gap            : 0;
+}
+
+.activity-item {
+  padding       : 0.75rem 0;
+  border-bottom : 1px solid var(--border);
+  font-size     : 0.88rem;
+  color         : var(--text);
+}
+
+.activity-item:last-child {
+  border-bottom : none;
+}
+
+.activity-item::before {
+  content     : "› ";
+  color       : var(--secondary);
+  font-weight : 700;
+}
+
+/* ── Estrategia Grid para Breakpoint responsivo (<= 768px) ── */
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns : 1fr;
+    grid-template-rows    : auto auto 1fr;
+    grid-template-areas   :
+      "topbar"
+      "sidebar"
+      "main";
+  }
+
+  .sidebar {
+    flex-direction : row;
+    overflow-x     : auto;
+  }
+
+  .sidebar__brand {
+    border-bottom : none;
+    border-right  : 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar__nav {
+    flex-direction : row;
+    padding        : 0;
+  }
+
+  .nav-link {
+    border-left   : none;
+    border-bottom : 3px solid transparent;
+    white-space   : nowrap;
+  }
+
+  .nav-link--active {
+    border-bottom-color : var(--secondary);
+  }
+
+  .content-row {
+    grid-template-columns : 1fr;
+  }
+}
+
