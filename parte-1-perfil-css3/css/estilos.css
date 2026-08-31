@@ -166,3 +166,174 @@ main {
   color     : var(--color-text);
   max-width : 55ch;
 }
+
+/* ── Sección habilidades ── */
+.skills-section {
+  padding    : var(--space-2xl) 0;
+  background : var(--color-bg);
+}
+
+/* Selector descendente: .section-title dentro de cualquier sección */
+.skills-section .section-title,
+.contact-section .section-title {
+  font-size     : 1.75rem;
+  color         : var(--color-primary);
+  margin-bottom : var(--space-lg);
+  max-width     : 960px;
+  width         : 90%;
+  margin-left   : auto;
+  margin-right  : auto;
+}
+
+.skills-list {
+  list-style : none;
+  display    : flex;
+  gap        : var(--space-sm);
+  flex-wrap  : wrap;
+  max-width  : 960px;
+  width      : 90%;
+  margin     : 0 auto;
+}
+
+/* Estilos base para todos los skill items.
+   Se eligió el combinador de hijo directo (>) en vez del selector
+   descendente (.skills-list .skill-item) a propósito: si en el futuro se
+   agrupan skills en sub-listas (por ejemplo, "Frontend" / "Backend"), el
+   hijo directo solo afecta a los <li> pegados a .skills-list y no a los de
+   esas sub-listas anidadas, mientras que el descendente los afectaría a
+   todos por igual. */
+.skills-list > .skill-item {       /* selector hijo directo */
+  padding       : var(--space-2xs) var(--space-md);
+  border-radius : 2rem;
+  font-weight   : 700;
+  font-size     : 0.9rem;
+  cursor        : default;
+  transition    : transform 0.15s ease;
+}
+
+.skills-list > .skill-item:hover {
+  transform : translateY(-2px);
+}
+
+/* Modificadores BEM: color por habilidad */
+.skill-item--html {
+  background : #F0F0F0;
+  color      : #C62828;
+  border     : 2px solid #C62828;
+}
+
+.skill-item--css {
+  background : #E8F4F8;
+  color      : #065A82;
+  border     : 2px solid #065A82;
+}
+
+.skill-item--js {
+  background : #FFF8E1;
+  color      : #F57F17;
+  border     : 2px solid #F57F17;
+}
+
+.skill-item--java {
+  background : #E8F5E9;
+  color      : #2E7D32;
+  border     : 2px solid #2E7D32;
+}
+
+/* ── Sección contacto ── */
+.contact-section {
+  padding    : var(--space-2xl) 0 var(--space-3xl);
+  background : var(--color-white);
+}
+
+.contact-form {
+  max-width : 560px;
+  width     : 90%;
+  margin    : 0 auto;
+}
+
+.form-group {
+  margin-bottom : var(--space-md);
+}
+
+.form-group label {
+  display       : block;
+  font-weight   : 700;
+  font-size     : 0.9rem;
+  color         : var(--color-primary);
+  margin-bottom : var(--space-2xs);   /* 0.4rem normalizado a --space-2xs (0.5rem) */
+}
+
+/* Selector de atributo: solo inputs de texto y email */
+input[type="text"],
+input[type="email"],
+textarea {
+  width         : 100%;
+  padding       : var(--space-xs);   /* 0.6rem/0.8rem normalizados a --space-xs (0.75rem) en ambos ejes */
+  border        : 1px solid var(--color-grey);
+  border-radius : var(--radius);
+  font-family   : inherit;
+  font-size     : 1rem;
+  color         : var(--color-text);
+  background    : var(--color-white);
+  transition    : border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Pseudo-clase :focus para accesibilidad */
+input:focus,
+textarea:focus {
+  outline      : none;
+  border-color : var(--color-primary);
+  box-shadow   : 0 0 0 3px rgba(6, 90, 130, 0.2);
+}
+
+/* Pseudo-elemento ::placeholder */
+::placeholder {
+  color      : var(--color-grey);
+  font-style : italic;
+}
+
+textarea {
+  resize     : vertical;
+  min-height : 120px;
+}
+
+.btn-primary {
+  display       : block;
+  width         : 100%;
+  padding       : var(--space-xs);
+  background    : var(--color-primary);
+  color         : var(--color-white);
+  border        : none;
+  border-radius : var(--radius);
+  font-size     : 1rem;
+  font-weight   : 700;
+  cursor        : pointer;
+  transition    : background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background : var(--color-secondary);
+}
+
+.btn-primary:active {
+  transform : scale(0.98);
+}
+
+/* ── Validación de formulario (Estrategia A) ── */
+/* Se aplica :invalid solo cuando no está mostrando el placeholder (el usuario ya escribió algo).
+   Tiene una especificidad de (0,2,1) que permite cambiar el borde a error sin usar !important
+   y convive con el ring de :focus. */
+input:invalid:not(:placeholder-shown) {
+  border-color : var(--color-error);
+}
+
+/* ── Footer ── */
+.site-footer {
+  text-align : center;
+  padding    : var(--space-lg);
+  background : var(--color-dark);
+  color      : var(--color-white);
+  font-size  : 0.85rem;
+}
+
